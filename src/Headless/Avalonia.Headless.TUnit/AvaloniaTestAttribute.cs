@@ -7,18 +7,26 @@ using TUnit.Core.Interfaces;
 namespace Avalonia.Headless.TUnit;
 
 /// <summary>
-/// Applied at the assembly or class level to opt every TUnit <c>[Test]</c> in scope into the Avalonia
-/// headless test pipeline. This single attribute wires up:
+/// Applied at the assembly or class level to opt every TUnit <c>[Test]</c> in scope into the
+/// Avalonia headless test pipeline. This single attribute wires up:
 /// <list type="bullet">
-///   <item><description>The <see cref="AvaloniaClassConstructor"/>, so the class constructor runs on the dispatcher.</description></item>
-///   <item><description>The <see cref="AvaloniaTestExecutor"/> as both <see cref="ITestExecutor"/> and
-///     <see cref="IHookExecutor"/>, so the test body and <c>[Before(Test)]</c>/<c>[After(Test)]</c> hooks
-///     run on the dispatcher.</description></item>
-///   <item><description>A <see cref="NotInParallelConstraint"/> on every covered test, so the
-///     single-threaded headless dispatcher is never contended.</description></item>
-///   <item><description>Per-test pipeline lifetime via <see cref="ITestStartEventReceiver"/> /
-///     <see cref="ITestEndEventReceiver"/> — the pipeline is created lazily for users with a custom
-///     <see cref="IClassConstructor"/> and is always disposed after <c>[After(Test)]</c>.</description></item>
+///   <item><description>
+///     The <see cref="AvaloniaClassConstructor"/>, so the class constructor runs on the dispatcher.
+///   </description></item>
+///   <item><description>
+///     The <see cref="AvaloniaTestExecutor"/> as both <see cref="ITestExecutor"/> and
+///     <see cref="IHookExecutor"/>, so the test body and <c>[Before(Test)]</c>/<c>[After(Test)]</c>
+///     hooks run on the dispatcher.
+///   </description></item>
+///   <item><description>
+///     A <see cref="NotInParallelConstraint"/> on every covered test, so the single-threaded
+///     headless dispatcher is never contended.
+///   </description></item>
+///   <item><description>
+///     Per-test pipeline lifetime via <see cref="ITestStartEventReceiver"/> /
+///     <see cref="ITestEndEventReceiver"/> &#8212; the pipeline is created lazily for users with a
+///     custom <see cref="IClassConstructor"/> and is always disposed after <c>[After(Test)]</c>.
+///   </description></item>
 /// </list>
 /// </summary>
 /// <example>
@@ -36,10 +44,15 @@ public sealed class AvaloniaTestAttribute : ClassConstructorAttribute,
 {
     private static readonly AvaloniaTestExecutor s_executor = new();
 
+    /// <summary>
+    /// Initializes the attribute with <see cref="AvaloniaClassConstructor"/> as the class
+    /// constructor that drives test instance creation through the Avalonia dispatcher.
+    /// </summary>
     public AvaloniaTestAttribute() : base(typeof(AvaloniaClassConstructor))
     {
     }
 
+    /// <inheritdoc />
     public int Order => 0;
 
 #if NET
@@ -47,6 +60,7 @@ public sealed class AvaloniaTestAttribute : ClassConstructorAttribute,
     EventReceiverStage ITestEndEventReceiver.Stage => EventReceiverStage.Late;
 #endif
 
+    /// <inheritdoc />
     public ValueTask OnTestRegistered(TestRegisteredContext context)
     {
         context.SetTestExecutor(s_executor);
@@ -54,15 +68,17 @@ public sealed class AvaloniaTestAttribute : ClassConstructorAttribute,
         return default;
     }
 
+    /// <inheritdoc />
     public ValueTask OnTestDiscovered(DiscoveredTestContext context)
     {
-        // Empty constraint-key array = "do not run in parallel with any other test".
-        // Tests share the single-threaded headless dispatcher, so this matches the behaviour of the
-        // XUnit PerAssembly project (CollectionPerAssembly + DisableTestParallelization).
-        context.AddParallelConstraint(new NotInParallelConstraint(Array.Empty<string>()) { Order = Order });
+        // Empty constraint-key array = "do not run in parallel with any other test". Tests share
+        // the single-threaded headless dispatcher, so this matches the behaviour of the XUnit
+        // PerAssembly project (CollectionPerAssembly + DisableTestParallelization).
+        context.AddParallelConstraint(new NotInParallelConstraint(Array.Empty<string>()));
         return default;
     }
 
+    /// <inheritdoc />
     public ValueTask OnTestStart(TestContext context)
     {
         // AvaloniaClassConstructor opens the pipeline at construction time and stashes it in the
@@ -80,6 +96,7 @@ public sealed class AvaloniaTestAttribute : ClassConstructorAttribute,
         return default;
     }
 
+    /// <inheritdoc />
     public async ValueTask OnTestEnd(TestContext context)
     {
         if (context.StateBag.TryRemove(AvaloniaTestPipeline.StateBagKey, out var stored)

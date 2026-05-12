@@ -19,6 +19,7 @@ namespace Avalonia.Headless.TUnit;
 /// </remarks>
 public sealed class AvaloniaClassConstructor : IClassConstructor
 {
+    /// <inheritdoc />
     public async Task<object> Create(
         [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] Type type,
         ClassConstructorMetadata classConstructorMetadata)

@@ -14,6 +14,8 @@ public class RenderingTests
     [AvaloniaTest]
 #elif XUNIT
     [AvaloniaFact]
+#elif TUNIT
+    [Test]
 #endif
     public void Should_Render_Last_Frame_To_Bitmap()
     {
@@ -43,6 +45,8 @@ public class RenderingTests
     [AvaloniaTest]
 #elif XUNIT
     [AvaloniaFact]
+#elif TUNIT
+    [Test]
 #endif
     public void Should_Not_Crash_On_GeometryGroup()
     {
@@ -79,6 +83,8 @@ public class RenderingTests
     [AvaloniaTest]
 #elif XUNIT
     [AvaloniaFact]
+#elif TUNIT
+    [Test]
 #endif
     public void Should_Not_Crash_On_CombinedGeometry()
     {
@@ -110,6 +116,8 @@ public class RenderingTests
     [AvaloniaTest]
 #elif XUNIT
     [AvaloniaFact]
+#elif TUNIT
+    [Test]
 #endif
     public void Should_Not_Hang_With_Non_Trivial_Layout()
     {
@@ -142,6 +150,8 @@ public class RenderingTests
     [AvaloniaTest]
 #elif XUNIT
     [AvaloniaFact]
+#elif TUNIT
+    [Test]
 #endif
     public async Task Should_Render_To_A_Compositor_Snapshot_Capture()
     {
@@ -174,6 +184,8 @@ public class RenderingTests
     [AvaloniaTest]
 #elif XUNIT
     [AvaloniaFact]
+#elif TUNIT
+    [Test]
 #endif
     public void Should_Change_Render_Scaling()
     {
@@ -211,6 +223,8 @@ public class RenderingTests
     [AvaloniaTest]
 #elif XUNIT
     [AvaloniaFact]
+#elif TUNIT
+    [Test]
 #endif
     public void Should_Keep_Client_Size_After_Scaling_Change()
     {

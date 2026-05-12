@@ -12,6 +12,11 @@ public class LeakTests
     public static IEnumerable<object[]> TestData { get; } =
         Enumerable.Range(0, 50).Select(i => new object[] { i.ToString() });
 
+#if TUNIT
+    public static IEnumerable<string> TestData_TUnit() =>
+        Enumerable.Range(0, 50).Select(i => i.ToString());
+#endif
+
     private static WeakReference s_previousFontManager;
 
 #if NUNIT
@@ -20,6 +25,9 @@ public class LeakTests
 #elif XUNIT
     [MemberData(nameof(TestData))]
     [AvaloniaTheory]
+#elif TUNIT
+    [MethodDataSource(nameof(TestData_TUnit))]
+    [Test]
 #endif
     public void Previous_FontManager_Should_Be_Collected(string data)
     {

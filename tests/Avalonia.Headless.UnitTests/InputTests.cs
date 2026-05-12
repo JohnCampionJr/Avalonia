@@ -22,6 +22,9 @@ public class InputTests
     public void SetUp()
 #elif XUNIT
     public InputTests()
+#elif TUNIT
+    [Before(Test)]
+    public void SetUp()
 #endif
     {
         _setupApp = Application.Current;
@@ -32,11 +35,13 @@ public class InputTests
             Height = 100
         };
     }
-    
+
 #if NUNIT
     [AvaloniaTest]
 #elif XUNIT
     [AvaloniaFact]
+#elif TUNIT
+    [Test]
 #endif
     public void Should_Click_Button_On_Window()
     {
@@ -63,6 +68,8 @@ public class InputTests
     [AvaloniaTest]
 #elif XUNIT
     [AvaloniaFact]
+#elif TUNIT
+    [Test]
 #endif
     public void Change_Window_Position()
     {
@@ -76,6 +83,8 @@ public class InputTests
     [AvaloniaTest]
 #elif XUNIT
     [AvaloniaFact]
+#elif TUNIT
+    [Test]
 #endif
     public void Should_Click_Button_After_Explicit_RunJobs()
     {
@@ -108,6 +117,9 @@ public class InputTests
     public void TearDown()
 #elif XUNIT
     public void Dispose()
+#elif TUNIT
+    [After(Test)]
+    public void TearDown()
 #endif
     {
         AssertHelper.Same(_setupApp, Application.Current);

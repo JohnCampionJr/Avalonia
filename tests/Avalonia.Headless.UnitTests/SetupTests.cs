@@ -14,6 +14,9 @@ public class SetupTests
     public void SetUp()
 #elif XUNIT
     public SetupTests()
+#elif TUNIT
+    [Before(Test)]
+    public void SetUp()
 #endif
     {
         ++s_instanceCount;
@@ -27,6 +30,8 @@ public class SetupTests
         "Usage",
         "xUnit1026:Theory methods should use all of their parameters",
         Justification = "Used to run the test several times")]
+#elif TUNIT
+    [Test, Arguments(1), Arguments(2)]
 #endif
     public void Setup_TearDown_Should_Work(int index)
     {
@@ -38,6 +43,9 @@ public class SetupTests
     public void TearDown()
 #elif XUNIT
     public void Dispose()
+#elif TUNIT
+    [After(Test)]
+    public void TearDown()
 #endif
     {
         --s_instanceCount;

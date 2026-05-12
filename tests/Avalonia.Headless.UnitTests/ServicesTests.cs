@@ -8,6 +8,8 @@ public class ServicesTests
     [AvaloniaTest]
 #elif XUNIT
     [AvaloniaFact]
+#elif TUNIT
+    [Test]
 #endif
     public void Can_Access_Screens()
     {
